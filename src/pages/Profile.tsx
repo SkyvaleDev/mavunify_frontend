@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Bell, BriefcaseBusiness, Camera, Check, Edit2, Globe2, LogOut, Mail,
-  MapPin, MessageCircle, Phone, Ruler, ShieldCheck, Trash2, Users,
+  Bell, Camera, Check, Edit2, Globe2, LogOut, Mail,
+  MapPin, Phone, Ruler, ShieldCheck, Trash2,
   UserRound, X,
 } from "lucide-react";
 import AppLayout from "@/components/AppLayout";
 
-const FARMER_HARVEST = "https://images.unsplash.com/photo-1551357176-7d517a48c209?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=300&q=80";
 const PROFILE_STORAGE_KEY = "mavunify.farmer-profile";
 const PREFERENCES_STORAGE_KEY = "mavunify.farmer-preferences";
 
@@ -179,7 +178,7 @@ export default function Profile() {
     setEditorOpen(true);
   };
 
-  const saveProfile = (event: React.FormEvent<HTMLFormElement>) => {
+  const saveProfile = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setProfile(draft);
     setPreferences((current) => ({ ...current, language: draft.language }));

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Droplets, Wind, Thermometer, Search, Sun, Cloud, Gauge, Eye,
   Compass, Sunrise, Sunset, Leaf, MapPin, Loader2,
@@ -923,7 +923,7 @@ export default function Weather() {
     return () => window.clearInterval(id);
   }, []);
 
-  const handleSearch = async (e: React.FormEvent) => {
+  const handleSearch = async (e: FormEvent) => {
     e.preventDefault();
     const query = locationInput.trim();
     if (!query) return;
@@ -1221,7 +1221,7 @@ export default function Weather() {
                         <span className="flex-shrink-0">
                           <WeatherGlyph code={d.code} variant="colored" className="w-7 h-7" />
                         </span>
-                        <p className="text-xs text-[#5A6B5A] flex-1 min-w-0 truncate">{d.desc}</p>
+                        <p className="text-xs text-[#5A9B8A] flex-1 min-w-0 truncate">{d.desc}</p>
                         <div className="flex items-center gap-1.5 text-xs text-[#1976D2] flex-shrink-0">
                           <Droplets className="w-3 h-3" /> {d.rain}%
                         </div>
